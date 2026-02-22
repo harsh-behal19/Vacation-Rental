@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link rel="stylesheet" type="text/css" href="css/font-awesome.min.css">
+	<title>VacationRental</title>
+	<style type="text/css">
+		
+			*
+		{
+			margin: 0;
+			padding: 0
+		}
+		body{
+			font-family: calibri;
+		}
+		.top
+		{
+			background: rgb(253,119,146);
+			display: flex;
+			justify-content: space-between;
+			padding: 5px;
+			color: white;
+			align-items: center;
+
+		}
+		.top>.b
+		{
+           min-width: 300px;
+           text-align: right;
+		} 
+		.top>.b>i
+		{
+			color: white;
+			padding: 5px;
+		}
+
+
+
+
+		.mymenu
+		{
+			background: white;
+			display: flex;
+			justify-content: space-between;
+			padding: 20px 5%;
+			font-family: calibri;
+			align-items: center;
+
+		}
+		.mymenu>.title
+		{
+			font-size: 35px;
+			font-weight: 900;
+			flex: 30%;
+		}
+		.mymenu>.menubar
+		{
+			flex: 70%;
+		}
+		.mymenu>.menubar>ul
+		{
+			display: flex;
+			list-style: none;
+			justify-content: space-around;
+			align-items: center;
+			padding: 0 10px;
+			transition: 0.5s left;
+		}
+		.mymenu>.menubar>ul>li
+		{
+
+			padding: 10px;
+			cursor: pointer;
+		}
+		.mymenu>.meubar>ul>li.menutitle
+		{
+			display: none;
+		}
+		.mymenu>.menubar>ul>li>a
+		{
+			text-decoration: none;
+			color: black;
+		}
+		.mymenu>.menubar  .barbtn
+		{
+			padding: 10px;
+			background: white;
+			cursor: pointer;
+			font-size: 25px;
+			display: none;
+		}
+		.mymenu>.menubar  #chk
+		{
+			display: none;
+		}
+		.mymenu>.menubar #chk:checked~ul
+		{
+			left: 0;
+		}
+		@media(max-width: 900px)
+		{
+				.mymenu>.title
+				{
+					flex: 80%;
+				}
+				.mymenu>.menubar
+				{
+					flex: 20%;
+				}
+				.mymenu>.menubar  .barbtn
+				{
+					display: block;
+					width: 22px;
+				}
+				.mymenu>.menubar>ul
+				{
+					display: block;
+					position: absolute;
+					background: white;
+					left: -280px;
+					top:150px;
+					width: 250px;
+					height: 100%;
+				}
+				.mymenu>.menubar>ul>li.menutitle
+				{
+					display: block;
+					color: black;
+					padding: 30px 0;
+				}
+				.mymenu>.menubar>ul>li
+				{
+					border-bottom: 1px solid rgb(253,119,146);
+				}
+		}
+
+		.ima
+		{
+			background: url('images/50.webp');
+			background-attachment: fixed;
+			background-size: cover;
+			display: flex;
+			background-position: top center;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			padding: 20px;
+			padding-bottom: 100px;
+
+		}
+		.ima>div
+		{
+			 min-width: 400px;
+			 flex-grow: 1;
+			 width: 400px;
+			 padding-top:80px;
+					}
+		.ima>.lines
+		{
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			flex-direction: column;
+			color: white;
+			padding: 20px
+		}
+      
+		.ima>.lines>h2
+		{
+			font-size: 90px;
+		color:rgb(200,200,200);
+
+		}
+		.ima>.lines>h3
+		{
+			font-size: 20px;
+		    text-align: left;
+		    width: 100%;
+		    color: rgb(177,177,177);
+		}
+		.ima>.lines button
+		{
+			width: 130px;
+			padding: 10px;
+			cursor: pointer;
+			margin: 5px;
+		}
+		.ima>.lines div
+		{
+			text-align: left;
+			width: 100%
+		}
+		.ima>.lines .a3
+		{
+			background: rgb(253,119,146);
+			color: white;
+			border: 2px solid rgb(253,119,146);
+		}
+		.ima>.lines .a3:hover
+		{
+			background:transparent;
+		}
+		.ima>.lines .a4
+		{
+			background: white;
+			color: black;
+			border: 2px solid white;
+		}
+		.ima>.lines .a4:hover
+		{
+			background:transparent;
+		}
+			.ima  .form-con
+			{
+				display: flex;
+				justify-content: flex-end;
+				
+
+			}
+		.ima .form
+		{
+			background: white;
+			margin: 10px;
+			border-radius: 2%;
+			width: 400px;
+			padding: 40px;
+			padding-top: 30px;
+		}
+		.ima .form .controls
+		{
+			display: flex;
+			margin: 5px;
+
+
+		}
+		.ima .form .controls input[type="text"],input[type="date"],input[type="number"],input[type="time"]
+		{
+			padding: 20px 20px;
+			width: 100%;
+			margin: 3px;
+			background:rgb(220,220,220);
+			outline: 0;
+			border:1px solid rgb(195,195,195);
+
+		}
+		.ima .form .but
+		{
+			width: 100%;
+			background: rgb(253,119,146);
+			padding: 10px 20px;
+			outline: 0;
+			border:1px solid rgb(253,119,146);
+			cursor: pointer;
+			color: white;
+		}
+		.ima .form .but:hover
+		{
+			background: transparent;
+			color: rgb(253,119,146);
+		}
+		@media(max-width: 900px)
+		{
+			.ima .form 
+			{
+				width: 100%;
+				margin: 0;
+				padding: 0;
+				border-radius: 0;
+			}	
+			.ima .form .controls
+			{
+				flex-wrap: wrap;
+				
+			}
+			.ima .form>h3
+			{
+				font-size: 40px;
+				justify-content: center;
+			}
+			.ima
+			{
+				padding: 0;
+			}
+		}
+		.cards
+		{
+			display: flex;
+			transform: translateY(-100px);
+			flex-wrap: wrap;
+			justify-content: center;
+
+		}
+		.card
+		{
+			height: 500px;
+			width: 300px;
+			margin: 30px;
+			padding: 10px;
+			box-shadow: 0 0 10px rgb(195,195,195);
+			background: white;
+			border-radius: 2%;
+			text-align: center;
+			flex-grow: 1;
+		}
+		.card>img
+		{
+			height: 250px;
+			width: 300px;
+			box-shadow:2px 2px 2px 2px rgb(195,195,195);
+			margin:10px;
+			border-radius: 2%;
+			padding: 10px;
+			}
+			.card>h2
+			{
+				font-size: 20px;
+				justify-content: center;
+				color: grey;
+
+			}
+			.card>button
+			{
+				height: 30px;
+				width: 200px;
+				justify-content: center;
+				background: rgb(253,119,146);
+				border-radius: 5%;
+				border:2px solid rgb(253,119,146);
+				color: white;
+				cursor: pointer;
+			}
+			.card>button:hover
+			{
+				background: transparent;
+				color: rgb(253,119,146);
+			}
+			@media(max-width: 900px)
+			{
+					.cards
+		{
+
+			transform: translateY(0px);
+			
+
+		}
+			}
+
+
+
+
+			.head>h2
+			{
+				font-size: 30px;
+				text-align: center;
+			}
+			.room
+		{
+			display: flex;
+			flex-wrap: wrap;
+		}
+		.r1
+		{
+			min-width: 300px;
+			width: 300px;
+			flex-grow: 1;
+		}
+		.r1>img
+		{
+			width: 100%;
+			height: 100%;
+		}
+		.r2
+		{
+			min-width: 300px;
+			width: 300px;
+			height: 300px;
+			margin:0;
+			padding: 0; 
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			text-align: center;
+			flex-grow: 1
+		}
+		.r2>div>i
+		{
+			color: pink;
+			font-size: 20px;
+			align-items: center;
+			
+		}
+		.r2>h2
+		{
+			justify-content: center;
+			font-size: 30px;
+		}
+		.r2>h3
+		{
+			color: rgb(195,195,195);
+		}
+		.r2>button
+		{
+			width: 200px;
+			height: 30px;
+			border-radius: 5%
+		}
+		.r2:hover
+		{
+			background: rgb(253,119,146);
+			color: white;
+			cursor: pointer;
+		}
+		.r1
+		{
+			flex-grow: 1;
+		}
+
+	.allca
+		{
+			display: flex;
+			flex-wrap: wrap;
+			margin: 10px
+		}
+		.ca
+		{
+			flex-grow: 1;
+			height: 200px;
+			width: 400px;
+			display: flex;
+			box-shadow: 2px 2px 2px 2px rgb(195,195,195);
+		 border-radius: 20px;
+		margin: 12px;
+		position: relative;
+		}
+		.ca>.pho>img		
+		{
+			height: 80px;
+			width: 80px;
+			margin: 15px;
+			border-radius: 50%;
+		}
+		.ca>.line>p
+		{
+			color: rgb(195,195,195);
+			font-size: 18px;
+		}
+		.ca>.line>h1
+		{
+			color: black;
+			margin: 0;
+			padding: 0;
+		}
+		
+				.p
+		{
+			display: flex;
+		}
+	.p1
+	{
+
+		width: 600px;
+		height: 800px;
+		margin: 30px;
+	}	
+	.p1>h1
+	{
+		margin-bottom: 10px;
+
+	}
+	.p1>img
+	{
+		width: 100%;
+		height: 500px;
+		margin-bottom: 30px;
+	}
+	.p10
+	{
+		width: 800px;
+		height: 800px;
+		display: flex;
+		flex-wrap: wrap;
+		padding: 20px;
+	}
+	.p2
+	{
+		height: 80px;
+		min-width: 350px;
+		width: 350px;
+		display: flex;
+
+	}
+	.p2>div>i
+	{
+		background: rgb(253,119,146);
+		color: white;
+		border-radius: 50%;
+		font-size: 25px;
+		padding: 20px 0;
+		width: 60px;
+		text-align: center;
+		margin: 10px;
+	}
+	.p2>div>h2
+	{
+		font-size: 40px;
+		margin: 0;
+		padding: 0;
+	}
+	.p2>div>h3
+	{
+		font-size: 15px;
+		margin: 0;
+		padding: 0;
+	}
+	.p3
+	{
+		margin: 0;
+		padding: 0;
+	}
+	.p3>h2
+	{
+		font-size: 40px;
+		color: black;
+	}
+	.p3>h3
+	{
+		font-size: 20px;
+		margin: 0;
+		padding: 0;
+	}
+	@media(max-width: 900px)
+	{
+			.p
+			{
+				min-width: 100%;
+				width: 100%;
+				flex-wrap: wrap;
+			}
+			.p2
+			{
+				height: 100px;
+				flex-grow: 1;
+			}
+	}
+
+		.last
+	{
+		width: 100%;
+		height: 300px;
+		
+		background: url('images/50.webp');
+		background-attachment: fixed;
+		background-size: cover;
+		background-position: center;
+		position: relative;
+
+	}
+	.last .l1
+	{
+		background:rgba(255,0,0,0.5);
+		height: 100%;
+		width: 100%;
+		position: absolute;
+	}
+	.last .l1>h1
+	{
+		color: white;
+		text-align: center;
+		font-size: 50px;
+		padding: 20px;
+	}
+	.last .l1>h3
+	{
+		color: white;
+		text-align: center;
+		margin-bottom: 20px;
+	}
+	.last .l1  .l2
+	{
+		background: rgb(253,119,146);
+		color: white;
+		height: 50px;
+		width: 100px;
+		border-radius: 5%;
+		border: 2px solid rgb(253,119,146);
+		margin: 10px;
+
+	}
+		.last .l1  .l3
+	{
+		background: white;
+		color: black;
+		height: 50px;
+		width: 100px;
+		border-radius: 5%;
+		border: 2px solid white;
+		
+	}
+	.last .l1  .l3:hover
+	{
+		background: transparent;
+		cursor: progress;
+	}
+	.last .l1  .l2:hover
+	{
+		background: transparent;
+		cursor: pointer;
+	}
+	.last>.l1>div
+	{
+				text-align: center;
+	}
+
+
+.lastcard
+		{
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+
+		}
+		.lcard
+		{
+			min-width: 420px;
+			width: 420px;
+			height: 500px;
+			margin: 10px;
+			box-shadow:0 0 20px rgba(195,195,195,0.5);
+			border-radius: 2%;
+					}
+		.lcard>img
+		{
+			width: 100%;
+			height: 200px;
+			border-radius: 2%;
+		}
+		.lcard>h1
+		{
+			font-size: 30px;
+			margin-top: 20px;
+			text-align: center;
+		}
+		.lcard>h3
+		{
+			font-size: 20px;
+			margin-top: 20px;
+			text-align: center;
+		}
+		.lcard>span
+		{
+			font-size: 25px;
+			color: pink;
+				margin-top: 40px;
+			margin: 40px; 
+			text-align: center;
+		}
+		.l20
+		{
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			height: 300px;
+			width: 100%
+		}
+		.l20>h2
+		{
+			color: red;
+			font-size: 20px;
+
+		}
+
+	.l20>h1
+
+	{
+		font-size: 70px;
+		text-align: center;
+		padding: 20px;
+
+	}
+
+		.footer
+		{
+			display: flex;
+			flex-wrap: wrap;
+			background: black;
+			width: 100%;
+			font-family: calibri;
+			padding-top:100px;
+				padding-bottom: 200px;
+			
+					}
+		.footer  h1
+		{
+			color: white;
+			font-size: 30px;
+		}
+		.footer  h2
+		{
+			color: white;
+			font-size: 15px;
+		}
+		.footer1
+		{
+						min-width: 300px;
+			width:300px;
+			text-align: left;
+			margin: 20px;
+		}
+		.footer1  h2
+		{
+			color: rgb(195,195,195);
+			font-size: 20px;
+			margin: 10px;
+		}
+		.footer1  h3
+		{
+			color:rgb(253,119,146);
+		}
+		.footer2
+		{
+			min-width: 300px;
+			width: 300px;
+						margin: 20px;
+						text-align: left;
+		}
+		.footer2  h2
+		{
+			color: white;
+			font-size: 20px;
+			margin: 10px;
+		}
+		.footer3
+		{
+			min-width: 300px;
+			width: 300px;
+			text-align: left;
+			margin: 20px;
+			}
+			.footer3>.a52
+			{
+				background: black;
+				border: 1px solid rgba(195,195,195,0.3);
+				color: white;
+				height: 30px;
+				width: 90px; 
+			}
+			.footer4
+		{
+			min-width: 300px;
+			width: 300px;
+						margin: 10px;
+						text-align: left;
+			}
+			.footer4>i
+			{
+				color: white;
+				margin: 10px;
+			}
+			.footer4>.d25
+			{
+				margin: 0;
+				padding: 0;
+				display: flex;
+				justify-content:center;
+			}
+			.footer4>.d25>input
+			{
+				background: black;
+				color: white;
+				height: 30px;
+				width: 150px;
+				margin: 0;
+				padding: 0;
+		
+			}
+			.footer4>.d25>i
+			{
+				color: white;
+				background: orange;
+				height: 35px;
+				width: 30px;
+				font-size: 30px;
+				text-align: center;
+				border-radius:0 2% 0 2%;
+			}
+			.h29
+			{
+				background: rgb(195,195,195);
+				height: 200px;
+				width: 100%;
+	
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				text-align: center;
+			}
+			.h29>h2
+			{
+				font-size: 80px;
+				text-align: center;
+
+			}
+			.h28
+			{
+				background: rgb(195,195,195);
+				height: 300px;
+				width: 100%;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				text-align: center;
+			}
+			.h28>h2
+			{
+				font-size: 50px;
+				text-align: center;
+				padding: 50px;
+			}
+			.h28>h3
+			{
+				font-size: 15px;
+				color: red;
+				text-align: center;
+				padding: 5px;
+			}
+
+			.mymenu>.title>.s1
+			{
+				color: black;
+			}
+			.mymenu>.title>.s2
+			{
+				color: red;
+			}
+			.mymenu>.menubar>ul>li:hover a
+		{
+
+			color: red;
+		}
+		.allca
+		{
+			position: relative;
+		}
+		.ca>.icon
+		{
+			color: red;
+			font-size:40px;
+			position: absolute;
+			top: -25px;
+			left: 150px;
+			
+		}
+		
+		.ca>.line
+		{
+			padding-top:20px; 
+		}
+		.last>.l1
+		{
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			text-align: center;
+		}
+		
+	</style>
+</head>
+<body>
+<!--start-->
+	<div class="top">
+		<div class="a">phone No.+9856 548255 &nbsp; &nbsp; emailsample@gmail.com</div>
+		<div class="b">
+		<i class="fa fa-facebook"></i>
+		<i class="fa fa-twitter"></i>
+		<i class="fa fa-instagram"></i>
+		<i class="fa fa-youtube"></i>
+		</div>
+	</div>
+		<!--end-->
+		<!--start-->
+<div class="mymenu">
+	<div class="title"><span  class="s1">Vacation</span><span class="s2">Rental</span></div>
+		<div class="menubar">
+		<label for="chk"><i class="fa fa-bars barbtn">Menu</i></label>
+		<input type="checkbox" id="chk">
+		<ul>
+			<li><a href="#">Home</a></li>
+			<li><a href="#">About</a></li>
+			<li><a href="#">Service</a></li>
+			<li><a href="#">Room</a></li>
+			<li><a href="#">Blog</a></li>
+			<li><a href="#">Contact</a></li>
+		</ul>
+	</div>
+	
+
+
+
+</div>
+	<!--end-->
+		<!--start-->
+		<div class="ima">
+
+			<div class="lines">
+				<p><h3>Welcoem to Vacation Rental</h3></p>
+				<p><h2>Rent an appartment for your vacation</h2></p>
+				<div>
+				<button type="button" class="a3">LEARN MORE</button>
+				<button type="button" class="a4">CONTACT Us</button>
+                 </div>
+			</div>
+
+		<div class="form-con">
+			<div class="form">
+			<h3>Book Your Apartment</h3><br>
+			 
+             <div class="controls">
+                   <input type="text" placeholder="Full Name">
+             </div>
+
+                <div class="controls">
+                   <input type="date">
+                   <input type="date">
+             </div>
+             <div class="controls">
+                   <input type="Number" placeholder="Adults">
+                   <input type="Number" placeholder="Chiledren">
+             </div>
+              <div class="controls">
+                   <input type="text" placeholder="Phone number" requirgb(253,119,146) maxlength="10" pattern="[0-9] {10}">
+                   <input type="Time" placeholder="Time">
+             </div>
+             <button type="button" class="but">BOOK APPARTMENT NOW</button>
+
+		</div>
+		</div>
+	</div>
+	<!--end-->
+		<!--start-->
+<div class="cards">
+	<div class="card">
+		<img src="images/51.webp">
+		<h1>Map Direction</h1>
+		<h2>Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic.</h2>
+		<button type="button">READ MORE</button>
+	</div>
+
+
+	<div class="card">
+		<img src="images/52.webp">
+		<h1>Accomodation Services</h1>
+		<h2>Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic.</h2>
+		<button type="button">READ MORE</button>
+	</div>
+
+
+	<div class="card">
+		<img src="images/53.webp">
+		<h1>Great Ecperience</h1>
+		<h2>Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic.</h2>
+		<button type="button">READ MORE</button>
+	</div>
+</div>
+<!--END-->
+
+
+<!--start-->
+<div  class="h29">
+<h2>Apartment Room</h2>
+</div>
+
+
+	<div class="room">
+		<div class="r1">
+			<img src="images/54.webp">
+		</div>
+	<div class="r2">
+		<div class="r3"></div>
+		<div>
+		<i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+	</div>
+		<h2>Suit Room</h2>
+		<h3>Max:3person</h3>
+		<h3>Size:45m2</h3>
+		<h3>View:Sea View</h3>
+		<h3>Bed:1</h3>
+		<button type="button" class="but">View More Details</button>
+	</div>
+
+
+
+	<div class="r1">
+		<img src="images/55.webp">
+	</div>
+	<div class="r2">
+		<div class="r3"></div>
+		<div>
+		<i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+	</div>
+		<h2>Standard Room</h2>
+		<h3>Max:3person</h3>
+		<h3>Size:45m2</h3>
+		<h3>View:Sea View</h3>
+		<h3>Bed:1</h3>
+		<button type="button" class="but">View More Details</button>
+	</div>
+
+
+
+
+	<div class="r2">
+		<div class="r3"></div>
+		<div>
+		<i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+	</div>
+		<h2>Family Room</h2>
+		<h3>Max:3person</h3>
+		<h3>Size:45m2</h3>
+		<h3>View:Sea View</h3>
+		<h3>Bed:1</h3>
+		<button type="button" class="but">View More Details</button>
+	</div>
+	<div class="r1">
+		<img src="images/56.webp">
+</div>
+
+	
+	<div class="r2">
+		<div class="r3"></div>
+	<div>
+		<i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+	</div>
+		<h2>Delux Room</h2>
+		<h3>Max:3person</h3>
+		<h3>Size:45m2</h3>
+		<h3>View:Sea View</h3>
+		<h3>Bed:1</h3>
+		<button type="button" class="but">View More Details</button>
+	</div>
+	<div class="r1">
+		<img src="images/57.webp">
+	</div>
+
+</div>
+
+<!--end-->
+<div class="h28">
+<h2>Happy Clients & Feedbacks</h2>
+<h3>READ AND MORE</h3>
+</div>
+<!--start-->
+	<div class="allca">
+	<div class="ca">
+
+<i class="fa fa-quote-left icon"></i>
+			<div class="pho">
+				<img src="images/58.webp">
+			</div>
+			<div class="line">
+				
+			  <p>Far far away, behind the word mountains, far from the countries vokalia and consonantia, there live the blind texts.</p>
+			  <h1> Rocky Henderson</h1>
+			  <span>Father</span>
+		    </div>
+	</div>	
+
+	<div class="ca">
+		<i class="fa fa-quote-left icon"></i>
+			<div class="pho">
+				<img src="images/59.webp">
+			</div>
+			<div class="line">
+				
+			  <p>Far far away, behind the word mountains, far from the countries vokalia and consonantia, there live the blind texts.</p>
+			  <h1> Mark Huff</h1>
+			  <span>Businessman</span>
+		    </div>
+	</div>	
+
+	<div class="ca">
+		<i class="fa fa-quote-left icon"></i>
+			<div class="pho">
+
+				<img src="images/58.webp">
+			</div>
+			<div class="line">
+		
+			  <p>Far far away, behind the word mountains, far from the countries vokalia and consonantia, there live the blind texts.</p>
+			  <h1> Henry Dee</h1>
+			  <span>Bussinesswoman</span>
+		    </div>
+	</div>	
+	</div>	
+<!--end-->
+<!--start-->
+	<div class="p">
+
+<div class="p1">
+		<img src="images/50.webp">
+<h1>The most recommended vacation rental</h1>
+<h3>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</h3>
+</div>
+<div class="p10">
+<div class="p3">
+	<h1>What we offer</h1>
+	<h3>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+	tempor incididunt ut labore et dolore magna aliqua.  </h3>
+</div>
+
+
+<div class="p2">
+	<div class="p21">
+	<i class="fa fa-facebook"></i>
+</div>
+<div>
+	<h2>Tea & Coffee</h2>
+	<h3>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+	tempor incididunt ut labore et dolore magna aliqua. </h3>
+</div>
+
+</div>
+
+<div class="p2">
+	<div class="p21">
+	<i class="fa fa-whatsapp"></i>
+</div>
+<div>
+	<h2>Hot Showers</h2>
+	<h3>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+	tempor incididunt ut labore et dolore magna aliqua. </h3>
+</div>
+
+</div>
+
+<div class="p2">
+	<div class="p21">
+	<i class="fa fa-bars"></i>
+</div>
+<div>
+	<h2>Laundry</h2>
+	<h3>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+	tempor incididunt ut labore et dolore magna aliqua. </h3>
+</div>
+
+</div>
+
+<div class="p2">
+	<div class="p21">
+	<i class="fa fa-instagram"></i>
+</div>
+<div>
+	<h2>Air conditioning</h2>
+	<h3>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+	tempor incididunt ut labore et dolore magna aliqua. </h3>
+</div>
+
+</div>
+
+<div class="p2">
+	<div class="p21">
+	<i class="fa fa-wifi"></i>
+</div>
+<div>
+	<h2>Free wifi</h2>
+	<h3>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+	tempor incididunt ut labore et dolore magna aliqua. </h3>
+</div>
+
+</div>
+
+<div class="p2">
+	<div class="p21">
+	<i class="fa fa-book"></i>
+</div>
+<div>
+	<h2>Kitchen</h2>
+	<h3>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+	tempor incididunt ut labore et dolore magna aliqua. </h3>
+</div>
+
+</div>
+
+<div class="p2">
+	<div class="p21">
+	<i class="fa fa-youtube"></i>
+</div>
+<div>
+	<h2>Ironing</h2>
+	<h3>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+	tempor incididunt ut labore et dolore magna aliqua. </h3>
+</div>
+
+</div>
+
+<div class="p2">
+	<div class="p21">
+	<i class="fa fa-list"></i>
+</div>
+<div>
+	<h2>Lovkers</h2>
+	<h3>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+	tempor incididunt ut labore et dolore magna aliqua. </h3>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!--end-->
+<!--start-->
+		<div class="last">
+	<div class="l1">
+		<h1>Ready to get started</h1>
+		<h3>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+		tempor incididunt ut labore et dolore magna aliqua. </h3>
+		<div>
+		<button type="button" class="l2">BOOK NOW</button><button type="button" class="l3">CONTACT Us</button></div>
+	</div>
+</div>
+<!--end-->
+<!--start-->
+<div class="l20">
+<h1>Latest new from our blog</h1>
+<h2>News and blog</h2>
+</div>
+
+	<div class="lastcard">
+
+	<div class="lcard">
+		<img src="images/60.webp">
+		<h1>Work Hard. Party Hard in a Luxury Chalent in the Alps</h1>
+		<span>January 30, 2020 Admin  <i class="fa fa-comments">3</i></span>
+		<h3>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+		tempor incididunt ut labore et dolore magna aliqua. 
+	</h3>
+</div>
+
+
+	<div class="lcard">
+		<img src="images/61.webp">
+		<h1>Work Hard. Party Hard in a Luxury Chalent in the Alps</h1>
+		<span>January 30, 2020 Admin  <i class="fa fa-comments">3</i></span>
+		<h3>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+		tempor incididunt ut labore et dolore magna aliqua. 
+	</h3>
+</div>
+
+
+	<div class="lcard">
+		<img src="images/62.webp">
+		<h1>Work Hard. Party Hard in a Luxury Chalent in the Alps</h1>
+	<span>January 30, 2020 Admin  <i class="fa fa-comments">3</i></span>
+		<h3>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+		tempor incididunt ut labore et dolore magna aliqua. 
+	</h3>
+</div>
+
+</div>
+<!--end-->
+<!--start-->
+
+	<div class="footer">
+
+
+
+
+		<div class="footer1">
+		<h1>VacationRental</h1>
+		<h2>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+		tempor incididunt ut labore et dolore magna aliqua.</h2>
+		<h3>Read more></h3>
+	</div>
+	
+	<div class="footer2">
+		<h1>Service</h1>
+		<h2>Map Direction</h2>
+		<h2>Great Experience</h2>
+		<h2>Accomodation Service</h2>
+		<h2>Perfect central location</h2>
+	</div>
+
+
+		<div class="footer3">
+			<h1>Tag Cloud</h1>
+			<button type="button" class="a52">Apartment</button>
+			<button type="button" class="a52">HOME</button>
+			<button type="button" class="a52">VACATION</button>
+			<button type="button" class="a52">RENTAL</button>
+			<button type="button" class="a52">RENT</button>
+			<button type="button" class="a52">HOUSE</button>
+			<button type="button" class="a52">PLACE</button>
+			<button type="button" class="a52">DRINKS</button>			
+		</div>
+
+		<div class="footer4">
+			<h1>Subscribe</h1>
+			<div class="d25">
+			<input type="textbox" class="t22" placeholder="Enter email address">
+			<i class="fa fa-paper-plane"></i>
+			</div>
+			<h1>Follow us</h1>
+			<i class="fa fa-instagram"></i>
+			<i class="fa fa-facebook"></i>
+			<i class="fa fa-twitter"></i>
+		</div>
+
+
+	</div>
+
+
+
+<!--end-->
+</body>
+</html>
